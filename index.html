@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Timebox — Smart Timebox & Schedule Planner</title>
+
+  <!-- iOS Web App / PWA Meta -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Timebox" />
+  <meta name="theme-color" content="#1e40af" />
+
+  <!-- Custom SVG Icon matching the blue calendar + clock + green check icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%231e3a8a'/%3E%3C/linearGradient%3E%3ClinearGradient id='ring' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234ade80'/%3E%3Cstop offset='100%25' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23bg)'/%3E%3Cg stroke='rgba(255,255,255,0.12)' stroke-width='1.5'%3E%3Cline x1='30' y1='60' x2='150' y2='60'/%3E%3Cline x1='30' y1='120' x2='150' y2='120'/%3E%3Cline x1='60' y1='30' x2='60' y2='150'/%3E%3Cline x1='120' y1='30' x2='120' y2='150'/%3E%3C/g%3E%3Crect x='34' y='44' width='94' height='86' rx='14' fill='%23ffffff'/%3E%3Crect x='34' y='44' width='94' height='24' rx='14' fill='%23e2e8f0'/%3E%3Crect x='34' y='56' width='94' height='12' fill='%23e2e8f0'/%3E%3Crect x='50' y='32' width='10' height='22' rx='5' fill='%23cbd5e1'/%3E%3Crect x='102' y='32' width='10' height='22' rx='5' fill='%23cbd5e1'/%3E%3Crect x='48' y='78' width='26' height='11' rx='4' fill='%23f97316'/%3E%3Crect x='82' y='78' width='26' height='11' rx='4' fill='%23fbbf24'/%3E%3Crect x='48' y='96' width='36' height='11' rx='4' fill='%2322c55e'/%3E%3Crect x='48' y='112' width='22' height='10' rx='4' fill='%23eab308'/%3E%3Ccircle cx='116' cy='116' r='34' fill='%23ffffff' stroke='%23cbd5e1' stroke-width='4'/%3E%3Ccircle cx='116' cy='116' r='28' fill='none' stroke='%23e2e8f0' stroke-width='5'/%3E%3Cpath d='M116 88 A28 28 0 1 1 92 130' fill='none' stroke='url(%23ring)' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='116' y1='116' x2='116' y2='98' stroke='%23334155' stroke-width='3.5' stroke-linecap='round'/%3E%3Cline x1='116' y1='116' x2='130' y2='108' stroke='%23334155' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='116' y1='116' x2='131' y2='130' stroke='%2316a34a' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='116' cy='116' r='3.5' fill='%231e293b'/%3E%3Ccircle cx='140' cy='90' r='11' fill='%2322c55e'/%3E%3Cpath d='M135 90 L138.5 93.5 L145.5 86.5' fill='none' stroke='%23ffffff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%231e3a8a'/%3E%3C/linearGradient%3E%3ClinearGradient id='ring' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234ade80'/%3E%3Cstop offset='100%25' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='0' fill='url(%23bg)'/%3E%3Cg stroke='rgba(255,255,255,0.12)' stroke-width='1.5'%3E%3Cline x1='24' y1='60' x2='156' y2='60'/%3E%3Cline x1='24' y1='120' x2='156' y2='120'/%3E%3Cline x1='60' y1='24' x2='60' y2='156'/%3E%3Cline x1='120' y1='24' x2='120' y2='156'/%3E%3C/g%3E%3Crect x='34' y='44' width='94' height='86' rx='14' fill='%23ffffff'/%3E%3Crect x='34' y='44' width='94' height='24' rx='14' fill='%23e2e8f0'/%3E%3Crect x='34' y='56' width='94' height='12' fill='%23e2e8f0'/%3E%3Crect x='50' y='32' width='10' height='22' rx='5' fill='%23cbd5e1'/%3E%3Crect x='102' y='32' width='10' height='22' rx='5' fill='%23cbd5e1'/%3E%3Crect x='48' y='78' width='26' height='11' rx='4' fill='%23f97316'/%3E%3Crect x='82' y='78' width='26' height='11' rx='4' fill='%23fbbf24'/%3E%3Crect x='48' y='96' width='36' height='11' rx='4' fill='%2322c55e'/%3E%3Crect x='48' y='112' width='22' height='10' rx='4' fill='%23eab308'/%3E%3Ccircle cx='116' cy='116' r='34' fill='%23ffffff' stroke='%23cbd5e1' stroke-width='4'/%3E%3Ccircle cx='116' cy='116' r='28' fill='none' stroke='%23e2e8f0' stroke-width='5'/%3E%3Cpath d='M116 88 A28 28 0 1 1 92 130' fill='none' stroke='url(%23ring)' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='116' y1='116' x2='116' y2='98' stroke='%23334155' stroke-width='3.5' stroke-linecap='round'/%3E%3Cline x1='116' y1='116' x2='130' y2='108' stroke='%23334155' stroke-width='3' stroke-linecap='round'/%3E%3Cline x1='116' y1='116' x2='131' y2='130' stroke='%2316a34a' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='116' cy='116' r='3.5' fill='%231e293b'/%3E%3Ccircle cx='140' cy='90' r='11' fill='%2322c55e'/%3E%3Cpath d='M135 90 L138.5 93.5 L145.5 86.5' fill='none' stroke='%23ffffff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <style>
+    :root {
+      --bg: #eef2ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --warning: #ea580c;
+      --warning-light: #ffedd5;
+      --amber: #d97706;
+      --amber-light: #fef3c7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --radius: 16px;
+      --shadow: 0 4px 16px rgba(30, 58, 138, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Sarabun", "Noto Sans Thai", "Segoe UI", sans-serif;
+      background:
+        linear-gradient(rgba(37, 99, 235, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37, 99, 235, 0.04) 1px, transparent 1px),
+        var(--bg);
+      background-size: 28px 28px;
+      color: var(--text);
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
+      line-height: 1.5;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #1d4ed8 100%);
+      color: #fff;
+      padding: calc(16px + env(safe-area-inset-top)) 16px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 6px 20px rgba(30, 58, 138, 0.25);
+    }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 11px; flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      border: 1.5px solid rgba(255,255,255,0.28);
+    }
+    .header h1 { font-size: 1.08rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-sub { font-size: 0.74rem; opacity: 0.9; margin-top: 1px; }
+
+    .date-picker {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.34);
+      color: #fff;
+      border-radius: 10px;
+      padding: 6px 8px;
+      font-size: 0.78rem;
+      outline: none;
+      flex-shrink: 0;
+    }
+    .date-picker::-webkit-calendar-picker-indicator { filter: invert(1); }
+
+    .overall-progress { margin-top: 12px; }
+    .progress-label { display: flex; justify-content: space-between; font-size: 0.77rem; margin-bottom: 5px; opacity: 0.96; font-weight: 600; }
+    .progress-bar-bg { background: rgba(255,255,255,0.22); height: 9px; border-radius: 99px; overflow: hidden; }
+    .progress-bar-fill { background: linear-gradient(90deg, #4ade80, #22c55e); height: 100%; width: 0%; border-radius: 99px; transition: width 0.35s ease; }
+
+    .container { max-width: 780px; margin: 0 auto; padding: 14px; }
+
+    /* Focus Ring Timer Card */
+    .timer-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      border: 1px solid #dbeafe;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .timer-ring-wrap {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      flex-shrink: 0;
+    }
+    .timer-ring-wrap svg { transform: rotate(-90deg); width: 82px; height: 82px; }
+    .timer-ring-bg { fill: none; stroke: #e2e8f0; stroke-width: 7; }
+    .timer-ring-fill { fill: none; stroke: var(--success); stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset 0.5s linear, stroke 0.3s; }
+    .timer-ring-text {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.95rem; font-weight: 800; font-variant-numeric: tabular-nums; color: #0f172a;
+    }
+    .timer-info { flex: 1; min-width: 190px; }
+    .timer-task { font-size: 0.85rem; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .timer-hint { font-size: 0.74rem; color: var(--muted); margin-bottom: 8px; }
+    .timer-controls { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .timer-input { width: 58px; padding: 6px; border: 1px solid var(--border); border-radius: 8px; text-align: center; font-size: 0.84rem; font-weight: 600; }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #dbeafe;
+      padding: 4px;
+      border-radius: 13px;
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 6px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #1e40af;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active { background: #fff; color: var(--primary-dark); box-shadow: 0 2px 6px rgba(30, 58, 138, 0.12); }
+
+    /* Filter & Utility Bar */
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 160px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 0.84rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
+
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.97); opacity: 0.85; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-warning { background: var(--warning); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-light { background: #f1f5f9; color: var(--text); border: 1px solid var(--border); }
+    .btn-gcal { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .btn-sm { padding: 5px 8px; font-size: 0.74rem; border-radius: 7px; }
+
+    /* Block Card */
+    .block-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .block-card.is-now {
+      border: 2px solid var(--success);
+      box-shadow: 0 6px 22px rgba(22, 163, 74, 0.16);
+    }
+    .block-header {
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .block-time {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 99px;
+      margin-bottom: 4px;
+      color: #fff;
+    }
+    .now-badge {
+      background: var(--success-light);
+      color: #15803d;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 99px;
+      margin-left: 5px;
+    }
+    .block-title { font-size: 0.96rem; font-weight: 700; color: var(--text); }
+    .block-actions { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+    .block-prog { height: 5px; background: #e2e8f0; width: 100%; }
+    .block-prog-fill { height: 100%; background: linear-gradient(90deg, #22c55e, #16a34a); transition: width 0.3s; }
+    .block-body { padding: 10px 12px 12px; }
+
+    /* Task Item */
+    .task-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+      margin-bottom: 8px;
+      background: #f8fafc;
+      transition: background 0.2s;
+    }
+    .task-item.done { opacity: 0.68; background: #f1f5f9; }
+    .task-top { display: flex; align-items: flex-start; gap: 9px; }
+    .task-top input[type="checkbox"] { width: 19px; height: 19px; margin-top: 2px; accent-color: var(--success); flex-shrink: 0; cursor: pointer; }
+    .task-main { flex: 1; min-width: 0; }
+    .task-title { font-size: 0.9rem; font-weight: 700; word-break: break-word; color: #0f172a; }
+    .task-item.done .task-title { text-decoration: line-through; color: var(--muted); }
+    .task-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; font-size: 0.72rem; align-items: center; }
+
+    .badge { padding: 2px 8px; border-radius: 99px; font-weight: 700; }
+    .badge-high { background: var(--warning-light); color: #c2410c; }
+    .badge-med { background: var(--amber-light); color: #b45309; }
+    .badge-low { background: var(--success-light); color: #15803d; }
+    .badge-dur { background: #e0e7ff; color: #3730a3; }
+
+    .task-btns { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 8px; }
+
+    .subtask-list { margin-top: 9px; padding-left: 12px; border-left: 2.5px solid #93c5fd; }
+    .subtask-item { margin-top: 7px; }
+    .subtask-row { display: flex; align-items: flex-start; gap: 7px; font-size: 0.84rem; }
+    .subtask-row input[type="checkbox"] { width: 16px; height: 16px; margin-top: 3px; accent-color: var(--success); cursor: pointer; }
+    .subtask-row span { flex: 1; }
+    .subtask-row span.checked { text-decoration: line-through; color: var(--muted); }
+
+    .subsub-list { margin-top: 5px; padding-left: 14px; border-left: 2px dashed #cbd5e1; }
+    .subsub-row { display: flex; align-items: flex-start; gap: 6px; font-size: 0.79rem; margin-top: 4px; color: #334155; }
+    .subsub-row input[type="checkbox"] { width: 14px; height: 14px; margin-top: 3px; accent-color: var(--success); cursor: pointer; }
+    .subsub-row span.checked { text-decoration: line-through; color: var(--muted); }
+
+    .add-box {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 13px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .add-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .input, select {
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      flex: 1;
+      min-width: 120px;
+      background: #fff;
+    }
+
+    .backup-card {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .backup-card-title { font-size: 0.85rem; font-weight: 700; color: var(--primary-dark); }
+    .backup-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .hardstop-banner {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(90deg, #991b1b, #b91c1c);
+      color: #fff;
+      text-align: center;
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      font-size: 0.8rem;
+      font-weight: 700;
+      z-index: 60;
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.16);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(56px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 100;
+      white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .empty { text-align: center; color: var(--muted); padding: 18px; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="brand">
+      <!-- Embedded Brand Icon matching the generated icon -->
+      <svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+        <defs>
+          <linearGradient id="hbg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#2563eb"/>
+            <stop offset="100%" stop-color="#1e3a8a"/>
+          </linearGradient>
+        </defs>
+        <rect width="180" height="180" rx="34" fill="url(#hbg)"/>
+        <rect x="34" y="44" width="94" height="86" rx="14" fill="#ffffff"/>
+        <rect x="34" y="44" width="94" height="24" rx="14" fill="#e2e8f0"/>
+        <rect x="34" y="56" width="94" height="12" fill="#e2e8f0"/>
+        <rect x="50" y="32" width="10" height="22" rx="5" fill="#cbd5e1"/>
+        <rect x="102" y="32" width="10" height="22" rx="5" fill="#cbd5e1"/>
+        <rect x="48" y="78" width="26" height="11" rx="4" fill="#f97316"/>
+        <rect x="82" y="78" width="26" height="11" rx="4" fill="#fbbf24"/>
+        <rect x="48" y="96" width="36" height="11" rx="4" fill="#22c55e"/>
+        <rect x="48" y="112" width="22" height="10" rx="4" fill="#eab308"/>
+        <circle cx="116" cy="116" r="34" fill="#ffffff" stroke="#cbd5e1" stroke-width="4"/>
+        <circle cx="116" cy="116" r="28" fill="none" stroke="#e2e8f0" stroke-width="5"/>
+        <path d="M116 88 A28 28 0 1 1 92 130" fill="none" stroke="#22c55e" stroke-width="5" stroke-linecap="round"/>
+        <line x1="116" y1="116" x2="116" y2="98" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="116" y1="116" x2="130" y2="108" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="116" cy="116" r="3.5" fill="#1e293b"/>
+        <circle cx="140" cy="90" r="11" fill="#22c55e"/>
+        <path d="M135 90 L138.5 93.5 L145.5 86.5" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <h1>Smart Timebox Planner</h1>
+        <div class="header-sub" id="nowClockText">ตารางเวลา 05.00 – 21.15 น. (เสาร์–อาทิตย์ปลอดงาน)</div>
+      </div>
+    </div>
+    <input type="date" id="targetDate" class="date-picker" title="เลือกวันที่สำหรับส่งไป Google Calendar" />
+  </div>
+  <div class="overall-progress">
+    <div class="progress-label">
+      <span>ความคืบหน้าภาพรวมวันนี้</span>
+      <span id="overallPctText">0%</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="overallPctBar"></div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <!-- Focus Ring Timer -->
+  <div class="timer-card">
+    <div class="timer-ring-wrap">
+      <svg viewBox="0 0 82 82">
+        <circle class="timer-ring-bg" cx="41" cy="41" r="35"></circle>
+        <circle class="timer-ring-fill" id="timerRingFill" cx="41" cy="41" r="35" stroke-dasharray="219.91" stroke-dashoffset="0"></circle>
+      </svg>
+      <div class="timer-ring-text" id="timerDisplay">45:00</div>
+    </div>
+    <div class="timer-info">
+      <div class="timer-task" id="timerTaskLabel">พร้อมจับเวลาโฟกัส — กดปุ่ม ⏱ ที่งานใดก็ได้</div>
+      <div class="timer-hint">ใช้ระบบเวลาจริง (ไม่เพี้ยนแม้พับหน้าจอ iPhone)</div>
+      <div class="timer-controls">
+        <input type="number" id="timerMinutesInput" class="timer-input" value="45" min="1" max="180" />
+        <button class="btn btn-primary" onclick="toggleTimer()" id="timerToggleBtn">▶ เริ่ม</button>
+        <button class="btn btn-light" onclick="resetTimer()">↺ รีเซ็ต</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('today', this)">ตารางวันนี้</button>
+    <button class="tab-btn" onclick="switchTab('backlog', this)">รอคิว (Backlog)</button>
+    <button class="tab-btn" onclick="switchTab('archive', this)">เสร็จแล้ว / สำรอง</button>
+  </div>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <input type="search" id="searchInput" class="search-input" placeholder="🔍 ค้นหางานหรือข้อย่อย..." oninput="render()" />
+    <select id="priorityFilter" class="input" style="max-width:145px; flex:0 0 auto;" onchange="render()">
+      <option value="all">ทุกความสำคัญ</option>
+      <option value="high">สูง (ส้ม)</option>
+      <option value="med">กลาง (เหลือง)</option>
+      <option value="low">ปกติ (เขียว)</option>
+    </select>
+  </div>
+
+  <!-- TODAY VIEW -->
+  <div id="view-today"></div>
+
+  <!-- BACKLOG VIEW -->
+  <div id="view-backlog" style="display:none;">
+    <div class="add-box">
+      <div style="font-weight:700; font-size:0.9rem;">➕ จดงานใหม่รอคิว (Backlog)</div>
+      <input type="text" id="backlogTitle" class="input" placeholder="ชื่องานใหม่ที่แทรกเข้ามา..." />
+      <div class="add-row">
+        <select id="backlogBlock"></select>
+        <select id="backlogPriority">
+          <option value="high">ความสำคัญ: สูง (ส้ม)</option>
+          <option value="med" selected>ความสำคัญ: กลาง (เหลือง)</option>
+          <option value="low">ความสำคัญ: ปกติ (เขียว)</option>
+        </select>
+        <input type="number" id="backlogDur" class="input" style="max-width:95px;" value="30" min="5" max="180" placeholder="นาที" />
+      </div>
+      <button class="btn btn-primary" onclick="addBacklogTask()">บันทึกเข้าคิวรอ</button>
+    </div>
+    <div id="backlogList"></div>
+  </div>
+
+  <!-- ARCHIVE & BACKUP VIEW -->
+  <div id="view-archive" style="display:none;">
+    <div class="backup-card">
+      <div class="backup-card-title">💾 สำรองและกู้คืนข้อมูล (ป้องกันข้อมูลหายเมื่อล้าง Safari)</div>
+      <div class="backup-actions">
+        <button class="btn btn-primary btn-sm" onclick="exportBackup()">⬇ ดาวน์โหลดไฟล์สำรอง (.json)</button>
+        <button class="btn btn-light btn-sm" onclick="document.getElementById('importFile').click()">⬆ นำเข้าไฟล์สำรอง</button>
+        <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importBackup(event)" />
+        <button class="btn btn-danger btn-sm" onclick="resetAllData()">↺ รีเซ็ตค่าเริ่มต้น</button>
+      </div>
+    </div>
+    <div style="font-size:0.84rem; color:var(--muted); margin-bottom:8px; font-weight:600;">รายการงานที่เสร็จแล้ว</div>
+    <div id="archiveList"></div>
+  </div>
+</div>
+
+<div class="hardstop-banner">
+  🛑 Hard Stop 21.00 น. — ปิดสวิตช์ทุกอย่าง เข้านอนพักผ่อนพร้อมลูกทันที
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const STORAGE_KEY = 'smart_timebox_v4_data';
+const TIMER_KEY = 'smart_timebox_v4_timer';
+const RING_CIRCUMFERENCE = 2 * Math.PI * 35; // 219.91
+
+const defaultBlocks = [
+  { id: 'b1', start: '05:00', end: '06:00', time: '05:00 - 06:00', title: 'โหมดนายหน้า & พัฒนาตัวเอง (Micro-Batching)', color: '#ea580c' },
+  { id: 'b2', start: '06:00', end: '08:00', time: '06:00 - 08:00', title: 'จัดการตัวเอง & ส่งลูกไปโรงเรียน', color: '#ca8a04' },
+  { id: 'b3', start: '08:00', end: '10:00', time: '08:00 - 10:00', title: 'งานบริหาร & งานด่วน/เฉพาะกิจ', color: '#f97316' },
+  { id: 'b4', start: '10:00', end: '12:00', time: '10:00 - 12:00', title: 'งานเอกสาร & ธุรการ', color: '#2563eb' },
+  { id: 'b5', start: '12:00', end: '12:15', time: '12:00 - 12:15', title: 'เช็กโพสต์คลิปสต็อก & ตอบคอมเมนต์', color: '#ea580c' },
+  { id: 'b6', start: '13:00', end: '15:00', time: '13:00 - 15:00', title: 'งานวิชาการ & ประกันคุณภาพ', color: '#1d4ed8' },
+  { id: 'b7', start: '15:00', end: '16:00', time: '15:00 - 16:00', title: 'เก็บตก & สรุปงานประจำวัน', color: '#0284c7' },
+  { id: 'b8', start: '16:00', end: '18:00', time: '16:00 - 18:00', title: 'รับลูกกลับบ้าน & พักสมอง (ห้ามจับงาน)', color: '#16a34a' },
+  { id: 'b9', start: '18:00', end: '21:00', time: '18:00 - 21:00', title: 'โหมดลูก & ครอบครัว 100%', color: '#15803d' },
+  { id: 'b10', start: '21:00', end: '21:15', time: '21:00 - 21:15', title: 'Hard Stop - ปิดสวิตช์เข้านอน', color: '#991b1b' }
+];
+
+const defaultData = {
+  tasks: [
+    { id: 't1', blockId: 'b1', status: 'today', priority: 'med', duration: 60, title: 'ตาราง Micro-Batching นายหน้า (จันทร์–ศุกร์)', done: false, expanded: true,
+      subtasks: [
+        { id: 's1', title: 'จันทร์–อังคาร: เช็กยอด + คัดสินค้า + ให้ AI เขียนสคริปต์ (3–5 คลิป)', done: false, children: [] },
+        { id: 's2', title: 'พุธ: ตั้งกล้องถ่ายทำคลิปสั้นๆ รวดเดียวตามสคริปต์', done: false, children: [] },
+        { id: 's3', title: 'พฤหัสบดี: ตัดต่อ ใส่ซับ ปักตะกร้า ตั้งเวลาโพสต์ล่วงหน้า', done: false, children: [] },
+        { id: 's4', title: 'ศุกร์: เช็กสต็อกคลิป เก็บตกงานค้าง ดูสถิติภาพรวมสัปดาห์', done: false, children: [] }
+      ]
+    },
+    { id: 't2', blockId: 'b2', status: 'today', priority: 'low', duration: 120, title: 'กิจวัตรเช้า + ส่งลูก + ฟังพอดแคสต์ระหว่างขับรถ', done: false, expanded: false, subtasks: [] },
+    { id: 't3', blockId: 'b3', status: 'today', priority: 'high', duration: 60, title: 'โครงการ สปสช (กระเป๋าสื่อสร้างสุข)', done: false, expanded: false, subtasks: [] },
+    { id: 't4', blockId: 'b3', status: 'today', priority: 'high', duration: 40, title: 'ข้อตกลง PA', done: false, expanded: false, subtasks: [] },
+    { id: 't5', blockId: 'b3', status: 'today', priority: 'med', duration: 20, title: 'ตารางทำงาน & สร้าง Prompt วางแผน/รายงาน', done: false, expanded: false, subtasks: [] },
+    { id: 't6', blockId: 'b4', status: 'today', priority: 'high', duration: 60, title: 'สร้างแบบร่างโครงการของบ (คอม / ครัว / วัสดุสำนักงาน / ไฟ)', done: false, expanded: false, subtasks: [] },
+    { id: 't7', blockId: 'b4', status: 'today', priority: 'med', duration: 45, title: 'รายงานการอบรม', done: false, expanded: false, subtasks: [] },
+    { id: 't8', blockId: 'b5', status: 'today', priority: 'low', duration: 15, title: 'เช็กความเรียบร้อยโพสต์คลิปสต็อกและตอบคอมเมนต์ลูกค้า', done: false, expanded: false, subtasks: [] },
+    { id: 't9', blockId: 'b6', status: 'today', priority: 'med', duration: 45, title: 'แผนพัฒนา & หลักสูตร', done: false, expanded: false, subtasks: [] },
+    { id: 't10', blockId: 'b6', status: 'today', priority: 'high', duration: 75, title: 'เอกสารภาคผนวก (หน้า 41)', done: false, expanded: true,
+      subtasks: [
+        { id: 'ap1', title: 'ผลการประเมินคุณภาพรายมาตรฐาน/ตัวบ่งชี้', done: true, children: [] },
+        { id: 'ap2', title: 'ประกาศมาตรฐาน/ค่าเป้าหมาย การศึกษาของศูนย์พัฒนาเด็กเล็ก', done: true, children: [] },
+        { id: 'ap3', title: 'รายงานการประชุมคณะกรรมการบริหารศูนย์พัฒนาเด็กเล็กที่ให้ความเห็นชอบรายงานการประเมินตนเอง', done: true, children: [] },
+        { id: 'ap4', title: 'ผลการประเมินคุณภาพภายในของสถานศึกษาปีที่ผ่านมา', done: false, children: [] },
+        { id: 'ap5', title: 'สรุปรายงานการติดตามตรวจสอบคุณภาพการศึกษาของหน่วยงานต้นสังกัด (ถ้ามี)', done: false, children: [] },
+        { id: 'ap6', title: 'ผลการประเมินคุณภาพภายนอกจาก สมศ. รอบสี่', done: false, children: [] },
+        { id: 'ap7', title: 'คำสั่งแต่งตั้งคณะทำงาน และคณะกรรมการประเมินคุณภาพภายในของสถานศึกษา', done: false,
+          children: [
+            { id: 'ap7a', title: 'พิมพ์ร่างคำสั่ง', done: false },
+            { id: 'ap7b', title: 'เสนอลงนาม', done: false },
+            { id: 'ap7c', title: 'สแกนเก็บเป็นไฟล์ PDF', done: false }
+          ]
+        },
+        { id: 'ap8', title: 'คำสั่งแต่งตั้งคณะทำงานจัดทำรายงานการประเมินตนเองของศูนย์พัฒนาเด็กเล็ก', done: false, children: [] },
+        { id: 'ap9', title: 'หลักฐาน ข้อมูลสำคัญ เอกสารอ้างอิงต่างๆ ภาพกิจกรรมสำคัญ ที่แสดงผลงานดีเด่นของศูนย์ฯ', done: false, children: [] }
+      ]
+    },
+    { id: 't11', blockId: 'b7', status: 'today', priority: 'low', duration: 45, title: 'เคลียร์งานค้าง วางลำดับงานพรุ่งนี้ และปิดแฟ้มเอกสาร', done: false, expanded: false, subtasks: [] },
+    { id: 't12', blockId: 'b8', status: 'today', priority: 'low', duration: 120, title: 'รับลูกกลับบ้าน + พักสมอง (ห้ามจับงาน)', done: false, expanded: false, subtasks: [] },
+    { id: 't13', blockId: 'b9', status: 'today', priority: 'low', duration: 180, title: 'กินข้าวเย็น สอนการบ้าน อาบน้ำ งานบ้าน เตรียมนอน 20.30 น.', done: false, expanded: false, subtasks: [] },
+    { id: 't14', blockId: 'b10', status: 'today', priority: 'high', duration: 15, title: 'ปิดสวิตช์ทุกอย่าง เข้านอนพักผ่อนพร้อมลูกทันที', done: false, expanded: false, subtasks: [] },
+    { id: 'tb1', blockId: 'b7', status: 'backlog', priority: 'low', duration: 60, title: 'โปรเจกต์พิเศษ: สร้างแอปพลิเคชัน Rider กู้ชีพ', done: false, expanded: false,
+      subtasks: [
+        { id: 'r1', title: 'ออกแบบหน้าข้อมูลการป่วย / โรคประจำตัว / แพ้ยา', done: false, children: [] },
+        { id: 'r2', title: 'ปฏิทินหมอนัด + แจ้งเตือนกินยา & ปุ่ม อสม. ทำหน้าที่แทน', done: false, children: [] }
+      ]
+    }
+  ]
+};
+
+// Safe HTML escaping to prevent XSS / broken layout
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+// Toast Notification
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+// Safe LocalStorage Load & Migration from v3
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('smart_timebox_v3_data');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.tasks)) return parsed;
+    }
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(defaultData));
+}
+
+let state = loadState();
+function save() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch (e) { showToast('⚠️ พื้นที่เก็บข้อมูลเต็ม กรุณาสำรองข้อมูล'); }
+}
+
+function uid(p='id') { return p + '_' + Math.random().toString(36).slice(2, 9); }
+
+// Date Init (local timezone safe)
+function getLocalToday() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+const todayStr = getLocalToday();
+document.getElementById('targetDate').value = todayStr;
+
+// Populate Backlog Block Select
+const bSel = document.getElementById('backlogBlock');
+defaultBlocks.forEach(b => {
+  const opt = document.createElement('option');
+  opt.value = b.id;
+  opt.textContent = `${b.time} ${b.title}`;
+  bSel.appendChild(opt);
+});
+bSel.value = 'b3';
+
+// Timestamp-based Reliable Timer (works even when iPhone screen locks)
+let timerState = { running: false, totalSec: 45 * 60, remainingSec: 45 * 60, endAt: null, label: 'พร้อมจับเวลาโฟกัส — กดปุ่ม ⏱ ที่งานใดก็ได้' };
+try {
+  const savedT = JSON.parse(localStorage.getItem(TIMER_KEY));
+  if (savedT && typeof savedT.totalSec === 'number') timerState = savedT;
+} catch (e) {}
+
+function saveTimer() {
+  try { localStorage.setItem(TIMER_KEY, JSON.stringify(timerState)); } catch (e) {}
+}
+
+function playAlarm() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (AudioCtx) {
+      const ctx = new AudioCtx();
+      for (let i = 0; i < 3; i++) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, ctx.currentTime + i * 0.35);
+        gain.gain.setValueAtTime(0.25, ctx.currentTime + i * 0.35);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + i * 0.35);
+        osc.stop(ctx.currentTime + i * 0.35 + 0.25);
+      }
+    }
+  } catch (e) {}
+  showToast('⏰ หมดเวลาทำงานนี้แล้ว!');
+}
+
+function updateTimerUI() {
+  let rem = timerState.remainingSec;
+  if (timerState.running && timerState.endAt) {
+    rem = Math.max(0, Math.round((timerState.endAt - Date.now()) / 1000));
+    if (rem <= 0) {
+      timerState.running = false;
+      timerState.remainingSec = 0;
+      timerState.endAt = null;
+      saveTimer();
+      playAlarm();
+    }
+  }
+  const m = String(Math.floor(rem / 60)).padStart(2, '0');
+  const s = String(rem % 60).padStart(2, '0');
+  document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+  document.getElementById('timerTaskLabel').textContent = timerState.label;
+  document.getElementById('timerToggleBtn').textContent = timerState.running ? '⏸ พัก' : '▶ เริ่ม';
+
+  const ratio = timerState.totalSec > 0 ? (rem / timerState.totalSec) : 0;
+  const ring = document.getElementById('timerRingFill');
+  ring.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - ratio));
+  ring.style.stroke = rem <= 60 && timerState.running ? '#f97316' : '#16a34a';
+}
+
+setInterval(() => {
+  updateTimerUI();
+  updateNowClock();
+}, 1000);
+
+function startTaskTimerById(id) {
+  const t = state.tasks.find(x => x.id === id);
+  if (!t) return;
+  const mins = t.duration || 45;
+  timerState = {
+    running: true,
+    totalSec: mins * 60,
+    remainingSec: mins * 60,
+    endAt: Date.now() + mins * 60 * 1000,
+    label: `กำลังโฟกัส: ${t.title}`
+  };
+  document.getElementById('timerMinutesInput').value = mins;
+  saveTimer();
+  updateTimerUI();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  showToast(`⏱ เริ่มจับเวลา ${mins} นาที`);
+}
+
+function toggleTimer() {
+  if (timerState.running) {
+    timerState.remainingSec = Math.max(0, Math.round((timerState.endAt - Date.now()) / 1000));
+    timerState.running = false;
+    timerState.endAt = null;
+  } else {
+    if (timerState.remainingSec <= 0) {
+      const mins = Math.max(1, parseInt(document.getElementById('timerMinutesInput').value, 10) || 45);
+      timerState.totalSec = mins * 60;
+      timerState.remainingSec = mins * 60;
+    }
+    timerState.running = true;
+    timerState.endAt = Date.now() + timerState.remainingSec * 1000;
+  }
+  saveTimer();
+  updateTimerUI();
+}
+
+function resetTimer() {
+  const mins = Math.max(1, parseInt(document.getElementById('timerMinutesInput').value, 10) || 45);
+  timerState.running = false;
+  timerState.totalSec = mins * 60;
+  timerState.remainingSec = mins * 60;
+  timerState.endAt = null;
+  saveTimer();
+  updateTimerUI();
+}
+
+// Current Block Indicator
+function isCurrentBlock(b) {
+  const now = new Date();
+  const curMin = now.getHours() * 60 + now.getMinutes();
+  const [sh, sm] = b.start.split(':').map(Number);
+  const [eh, em] = b.end.split(':').map(Number);
+  return curMin >= (sh * 60 + sm) && curMin < (eh * 60 + em);
+}
+
+function updateNowClock() {
+  const d = new Date();
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  const curB = defaultBlocks.find(isCurrentBlock);
+  const label = curB ? `ตอนนี้ ${hh}:${mm} น. • ${curB.title}` : `ตอนนี้ ${hh}:${mm} น. • ช่วงพักผ่อน (05.00–21.15 น.)`;
+  document.getElementById('nowClockText').textContent = label;
+}
+
+// Progress
+function calcTaskProgress(task) {
+  if (task.done) return 100;
+  if (!task.subtasks || task.subtasks.length === 0) return 0;
+  let total = 0, done = 0;
+  task.subtasks.forEach(st => {
+    if (st.children && st.children.length > 0) {
+      st.children.forEach(c => { total++; if (c.done) done++; });
+    } else {
+      total++; if (st.done) done++;
+    }
+  });
+  return total === 0 ? 0 : Math.round((done / total) * 100);
+}
+
+// Google Calendar
+function openGoogleCalendar(title, timeRange, detailsText) {
+  const dateVal = (document.getElementById('targetDate').value || todayStr).replace(/-/g, '');
+  const parts = (timeRange || '08:00 - 09:00').split('-').map(s => s.trim().replace(':', '') + '00');
+  const start = `${dateVal}T${parts[0] || '080000'}`;
+  const end = `${dateVal}T${parts[1] || '090000'}`;
+  const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${start}/${end}&details=${encodeURIComponent(detailsText)}&ctz=Asia/Bangkok`;
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
+
+function sendBlockToGcal(blockId) {
+  const b = defaultBlocks.find(x => x.id === blockId);
+  const tasks = state.tasks.filter(t => t.blockId === blockId && t.status === 'today');
+  const details = tasks.map(t => `• ${t.title} (${t.duration} นาที)`).join('\n');
+  openGoogleCalendar(b.title, b.time, details);
+}
+
+function sendTaskToGcal(taskId) {
+  const t = state.tasks.find(x => x.id === taskId);
+  const b = defaultBlocks.find(x => x.id === t.blockId);
+  let details = '';
+  if (t.subtasks && t.subtasks.length) {
+    details = t.subtasks.map(st => {
+      const ch = (st.children || []).map(c => `   - [${c.done ? 'x' : ' '}] ${c.title}`).join('\n');
+      return `• [${st.done ? 'x' : ' '}] ${st.title}` + (ch ? `\n${ch}` : '');
+    }).join('\n');
+  }
+  openGoogleCalendar(t.title, b ? b.time : '08:00 - 09:00', details);
+}
+
+// Actions
+function switchTab(tab, el) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('view-today').style.display = tab === 'today' ? 'block' : 'none';
+  document.getElementById('view-backlog').style.display = tab === 'backlog' ? 'block' : 'none';
+  document.getElementById('view-archive').style.display = tab === 'archive' ? 'block' : 'none';
+  render();
+}
+
+function toggleTaskDone(id) {
+  const t = state.tasks.find(x => x.id === id);
+  if (!t) return;
+  t.done = !t.done;
+  t.status = t.done ? 'archive' : 'today';
+  save(); render();
+  showToast(t.done ? '✅ ย้ายไปที่แท็บ "เสร็จแล้ว" แล้ว' : '↺ นำกลับเข้าตารางวันนี้แล้ว');
+}
+
+function toggleExpand(id) {
+  const t = state.tasks.find(x => x.id === id);
+  if (!t) return;
+  t.expanded = !t.expanded;
+  save(); render();
+}
+
+function toggleSubDone(tid, sid) {
+  const t = state.tasks.find(x => x.id === tid);
+  const s = t?.subtasks?.find(x => x.id === sid);
+  if (!s) return;
+  s.done = !s.done;
+  if (s.children) s.children.forEach(c => c.done = s.done);
+  save(); render();
+}
+
+function toggleSubSubDone(tid, sid, cid) {
+  const t = state.tasks.find(x => x.id === tid);
+  const s = t?.subtasks?.find(x => x.id === sid);
+  const c = s?.children?.find(x => x.id === cid);
+  if (!c) return;
+  c.done = !c.done;
+  s.done = s.children.every(x => x.done);
+  save(); render();
+}
+
+function addSubtask(tid) {
+  const txt = prompt('เพิ่มข้อย่อย (ระดับ 2):');
+  if (!txt || !txt.trim()) return;
+  const t = state.tasks.find(x => x.id === tid);
+  t.subtasks = t.subtasks || [];
+  t.subtasks.push({ id: uid('s'), title: txt.trim(), done: false, children: [] });
+  t.expanded = true;
+  save(); render();
+  showToast('เพิ่มข้อย่อยแล้ว');
+}
+
+function addSubSubtask(tid, sid) {
+  const txt = prompt('เพิ่มข้อย่อยลงไปอีก (ระดับ 3):');
+  if (!txt || !txt.trim()) return;
+  const t = state.tasks.find(x => x.id === tid);
+  const s = t.subtasks.find(x => x.id === sid);
+  s.children = s.children || [];
+  s.children.push({ id: uid('c'), title: txt.trim(), done: false });
+  save(); render();
+  showToast('เพิ่มข้อย่อยระดับ 3 แล้ว');
+}
+
+function editTaskTitle(tid) {
+  const t = state.tasks.find(x => x.id === tid);
+  if (!t) return;
+  const next = prompt('แก้ไขชื่องาน:', t.title);
+  if (!next || !next.trim()) return;
+  t.title = next.trim();
+  save(); render();
+  showToast('อัปเดตชื่องานแล้ว');
+}
+
+function addBacklogTask() {
+  const title = document.getElementById('backlogTitle').value.trim();
+  if (!title) { showToast('กรุณากรอกชื่องานก่อนครับ'); return; }
+  state.tasks.push({
+    id: uid('t'),
+    blockId: document.getElementById('backlogBlock').value,
+    status: 'backlog',
+    priority: document.getElementById('backlogPriority').value,
+    duration: Math.max(5, parseInt(document.getElementById('backlogDur').value, 10) || 30),
+    title, done: false, expanded: false, subtasks: []
+  });
+  document.getElementById('backlogTitle').value = '';
+  save(); render();
+  showToast('บันทึกเข้างานรอคิวแล้ว');
+}
+
+function moveTaskStatus(id, status) {
+  const t = state.tasks.find(x => x.id === id);
+  if (!t) return;
+  t.status = status;
+  if (status === 'today') t.done = false;
+  save(); render();
+  showToast(status === 'today' ? '⬆ ดึงเข้าตารางวันนี้แล้ว' : 'อัปเดตสถานะแล้ว');
+}
+
+function deleteTask(id) {
+  if (!confirm('ลบรายการนี้ใช่ไหมครับ?')) return;
+  state.tasks = state.tasks.filter(x => x.id !== id);
+  save(); render();
+  showToast('ลบรายการแล้ว');
+}
+
+function resetAllData() {
+  if (!confirm('ต้องการรีเซ็ตข้อมูลกลับเป็นค่าเริ่มต้นใช่ไหมครับ?')) return;
+  state = JSON.parse(JSON.stringify(defaultData));
+  save(); render();
+  showToast('รีเซ็ตข้อมูลเริ่มต้นแล้ว');
+}
+
+// Backup & Restore JSON
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `timebox-backup-${todayStr}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('ดาวน์โหลดไฟล์สำรองแล้ว');
+}
+
+function importBackup(event) {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (parsed && Array.isArray(parsed.tasks)) {
+        state = parsed;
+        save(); render();
+        showToast('✅ นำเข้าข้อมูลสำเร็จแล้ว');
+      } else {
+        showToast('⚠️ ไฟล์ไม่ถูกต้อง');
+      }
+    } catch (err) {
+      showToast('⚠️ อ่านไฟล์ไม่ได้');
+    }
+    event.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+// Filter helper
+function matchesFilter(t, query, priFilter) {
+  if (priFilter !== 'all' && t.priority !== priFilter) return false;
+  if (!query) return true;
+  const q = query.toLowerCase();
+  if (t.title.toLowerCase().includes(q)) return true;
+  if (t.subtasks && t.subtasks.some(s =>
+    s.title.toLowerCase().includes(q) ||
+    (s.children && s.children.some(c => c.title.toLowerCase().includes(q)))
+  )) return true;
+  return false;
+}
+
+function renderTaskCard(t) {
+  const pct = calcTaskProgress(t);
+  const priClass = t.priority === 'high' ? 'badge-high' : (t.priority === 'med' ? 'badge-med' : 'badge-low');
+  const priLabel = t.priority === 'high' ? 'สูง' : (t.priority === 'med' ? 'กลาง' : 'ปกติ');
+
+  let subHtml = '';
+  if (t.expanded && t.subtasks && t.subtasks.length > 0) {
+    subHtml = `<div class="subtask-list">` + t.subtasks.map(s => {
+      let chHtml = '';
+      if (s.children && s.children.length > 0) {
+        chHtml = `<div class="subsub-list">` + s.children.map(c => `
+          <div class="subsub-row">
+            <input type="checkbox" ${c.done ? 'checked' : ''} onchange="toggleSubSubDone('${t.id}','${s.id}','${c.id}')" />
+            <span class="${c.done ? 'checked' : ''}">${escapeHtml(c.title)}</span>
+          </div>`).join('') + `</div>`;
+      }
+      return `
+        <div class="subtask-item">
+          <div class="subtask-row">
+            <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleSubDone('${t.id}','${s.id}')" />
+            <span class="${s.done ? 'checked' : ''}">${escapeHtml(s.title)}</span>
+            <button class="btn btn-light btn-sm" onclick="addSubSubtask('${t.id}','${s.id}')">+ ย่อย</button>
+          </div>
+          ${chHtml}
+        </div>`;
+    }).join('') + `</div>`;
+  }
+
+  const moveBtn = t.status === 'backlog'
+    ? `<button class="btn btn-success btn-sm" onclick="moveTaskStatus('${t.id}','today')">⬆ ดึงเข้าวันนี้</button>`
+    : (t.status === 'archive' ? `<button class="btn btn-light btn-sm" onclick="moveTaskStatus('${t.id}','today')">↺ กู้คืน</button>` : '');
+
+  return `
+    <div class="task-item ${t.done ? 'done' : ''}">
+      <div class="task-top">
+        <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTaskDone('${t.id}')" />
+        <div class="task-main">
+          <div class="task-title">${escapeHtml(t.title)}</div>
+          <div class="task-meta">
+            <span class="badge ${priClass}">${priLabel}</span>
+            <span class="badge badge-dur">⏱ ${t.duration} นาที</span>
+            <span style="color:#15803d; font-weight:700;">${pct}%</span>
+          </div>
+        </div>
+      </div>
+      <div class="task-btns">
+        <button class="btn btn-primary btn-sm" onclick="startTaskTimerById('${t.id}')">⏱ จับเวลา</button>
+        <button class="btn btn-light btn-sm" onclick="toggleExpand('${t.id}')">${t.expanded ? '▲ ซ่อนย่อย' : '▼ ข้อย่อย (' + (t.subtasks ? t.subtasks.length : 0) + ')'}</button>
+        <button class="btn btn-light btn-sm" onclick="addSubtask('${t.id}')">+ ข้อย่อย</button>
+        <button class="btn btn-light btn-sm" onclick="editTaskTitle('${t.id}')">✎ แก้ชื่อ</button>
+        <button class="btn btn-gcal btn-sm" onclick="sendTaskToGcal('${t.id}')">📅 Calendar</button>
+        ${moveBtn}
+        <button class="btn btn-light btn-sm" style="color:#dc2626;" onclick="deleteTask('${t.id}')">ลบ</button>
+      </div>
+      ${subHtml}
+    </div>
+  `;
+}
+
+function render() {
+  const query = (document.getElementById('searchInput').value || '').trim();
+  const priFilter = document.getElementById('priorityFilter').value || 'all';
+
+  const activeToday = state.tasks.filter(t => t.status === 'today');
+  const archived = state.tasks.filter(t => t.status === 'archive');
+  const allToday = [...activeToday, ...archived];
+  let sumPct = 0;
+  allToday.forEach(t => sumPct += calcTaskProgress(t));
+  const overallPct = allToday.length === 0 ? 0 : Math.round(sumPct / allToday.length);
+  document.getElementById('overallPctText').textContent = `${overallPct}%`;
+  document.getElementById('overallPctBar').style.width = `${overallPct}%`;
+
+  const todayEl = document.getElementById('view-today');
+  todayEl.innerHTML = defaultBlocks.map(b => {
+    const nowActive = isCurrentBlock(b);
+    const allBlockTasks = state.tasks.filter(t => t.blockId === b.id && t.status === 'today');
+    const tasks = allBlockTasks
+      .filter(t => matchesFilter(t, query, priFilter))
+      .sort((a, z) => ({high:1, med:2, low:3}[a.priority] - {high:1, med:2, low:3}[z.priority]));
+    let bPct = 0;
+    if (allBlockTasks.length) bPct = Math.round(allBlockTasks.reduce((acc, t) => acc + calcTaskProgress(t), 0) / allBlockTasks.length);
+    return `
+      <div class="block-card ${nowActive ? 'is-now' : ''}">
+        <div class="block-header">
+          <div>
+            <span class="block-time" style="background:${b.color};">${b.time} น.</span>
+            ${nowActive ? '<span class="now-badge">● กำลังอยู่ในช่วงนี้</span>' : ''}
+            <div class="block-title">${escapeHtml(b.title)}</div>
+          </div>
+          <div class="block-actions">
+            <button class="btn btn-gcal btn-sm" onclick="sendBlockToGcal('${b.id}')">📅 ลงปฏิทิน</button>
+          </div>
+        </div>
+        <div class="block-prog"><div class="block-prog-fill" style="width:${bPct}%;"></div></div>
+        <div class="block-body">
+          ${tasks.length ? tasks.map(renderTaskCard).join('') : '<div class="empty">ไม่มีงานที่ตรงกับเงื่อนไขในหมวดนี้</div>'}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const backlogTasks = state.tasks.filter(t => t.status === 'backlog' && matchesFilter(t, query, priFilter));
+  document.getElementById('backlogList').innerHTML = backlogTasks.length
+    ? backlogTasks.map(renderTaskCard).join('')
+    : '<div class="empty">ยังไม่มีงานรอคิว (Backlog)</div>';
+
+  const archiveTasks = archived.filter(t => matchesFilter(t, query, priFilter));
+  document.getElementById('archiveList').innerHTML = archiveTasks.length
+    ? archiveTasks.map(renderTaskCard).join('')
+    : '<div class="empty">ยังไม่มีงานที่ติ๊กเสร็จแล้ว</div>';
+}
+
+updateTimerUI();
+updateNowClock();
+render();
+</script>
+</body>
+</html>
